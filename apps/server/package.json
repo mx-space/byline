@@ -116,7 +116,7 @@
     "remove-md-codeblock": "0.0.4",
     "resend": "^6.35.0",
     "rxjs": "7.8.2",
-    "semver": "7.8.5",
+    "semver": "7.8.6",
     "slugify": "1.6.9",
     "thumbhash": "0.1.1",
     "typebox": "1.4.3",
