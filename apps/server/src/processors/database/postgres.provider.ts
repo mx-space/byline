@@ -15,6 +15,8 @@ import { POSTGRES } from '~/app.config'
 import { PG_DB_TOKEN, PG_POOL_TOKEN } from '~/constants/system.constant'
 import * as schema from '~/database/schema'
 
+import { resilientPoolConfig } from './pg-pool-config'
+
 const { Pool } = pkg
 type PgPool = pkg.Pool
 
@@ -42,16 +44,18 @@ export const db = new Proxy({} as AppDatabase, {
 
 export async function createPool(): Promise<PgPool> {
   if (cachedPool) return cachedPool
-  const pool = new Pool({
-    connectionString: POSTGRES.connectionString,
-    host: POSTGRES.host,
-    port: POSTGRES.port,
-    user: POSTGRES.user,
-    password: POSTGRES.password,
-    database: POSTGRES.database,
-    max: POSTGRES.maxPoolSize,
-    ssl: POSTGRES.ssl,
-  })
+  const pool = new Pool(
+    resilientPoolConfig({
+      connectionString: POSTGRES.connectionString,
+      host: POSTGRES.host,
+      port: POSTGRES.port,
+      user: POSTGRES.user,
+      password: POSTGRES.password,
+      database: POSTGRES.database,
+      max: POSTGRES.maxPoolSize,
+      ssl: POSTGRES.ssl,
+    }),
+  )
   pool.on('error', (err) => {
     logger.error(`PostgreSQL pool error: ${err.message}`, err.stack)
   })

@@ -4,6 +4,10 @@ import path from 'node:path'
 import pkg from 'pg'
 
 import {
+  resilientPoolConfig,
+  waitForPostgres,
+} from '~/processors/database/pg-pool-config'
+import {
   SCHEMA_MIGRATION_LOCK_KEY,
   withAdvisoryLock,
 } from '~/processors/database/postgres.lock'
@@ -47,16 +51,19 @@ function resolveMigrationsFolder(): string {
 
 export async function runSchemaMigrations() {
   const cfg = resolvePgConfig()
-  const pool = new Pool({
-    connectionString: cfg.connectionString,
-    host: cfg.host,
-    port: cfg.port,
-    user: cfg.user,
-    password: cfg.password,
-    database: cfg.database,
-    max: 2,
-    ssl: cfg.ssl,
-  })
+  const pool = new Pool(
+    resilientPoolConfig({
+      connectionString: cfg.connectionString,
+      host: cfg.host,
+      port: cfg.port,
+      user: cfg.user,
+      password: cfg.password,
+      database: cfg.database,
+      max: 2,
+      ssl: cfg.ssl,
+      connectionTimeoutMillis: 10_000,
+    }),
+  )
 
   pool.on('error', (err) => {
     console.error('[migrate] pool error:', err)
@@ -71,6 +78,15 @@ export async function runSchemaMigrations() {
   console.log(`[migrate] schema folder=${migrationsFolder}`)
   const start = Date.now()
   try {
+    await waitForPostgres(pool, {
+      attempts: 12,
+      delayMs: 5_000,
+      onRetry: (error, attempt) => {
+        console.warn(
+          `[migrate] postgres not reachable (attempt ${attempt}/12): ${(error as Error).message}`,
+        )
+      },
+    })
     await withAdvisoryLock(pool, SCHEMA_MIGRATION_LOCK_KEY, async () => {
       await runSchemaMigrationFiles(pool, migrationsFolder)
     })
