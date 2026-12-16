@@ -32,7 +32,7 @@ overrides:
   pino: ./external/pino
   rolldown: 1.2.19
   'tsdown@0.22.8>rolldown-plugin-dts': 0.27.14
-  semver: 7.8.5
+  semver: 7.8.6
   typescript: 6.0.3
   undici: ^8.10.2
   whatwg-url: 17.1.2
