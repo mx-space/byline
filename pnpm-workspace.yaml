@@ -91,7 +91,7 @@ overrides:
   'fast-uri@>=4.0.0 <4.2.3': 4.2.4
   fast-xml-parser: 5.11.2
   find-my-way: 9.9.0
-  katex: 0.19.1
+  katex: 0.19.2
   immutable: 4.3.9
   'isomorphic-fetch>node-fetch': 2.7.0
   'js-yaml@>=4.0.0 <4.3.0': 4.3.3
