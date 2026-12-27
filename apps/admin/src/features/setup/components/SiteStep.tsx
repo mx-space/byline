@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { getOption, getUrlOptions, patchOption } from '~/api/options'
 import { API_URL } from '~/constants/env'
 import { LanguageSelect } from '~/features/settings/components/config/LanguageSelect'
+import { appUrl } from '~/lib/router-base'
 import { adminQueryKeys } from '~/query/keys'
 import { Button } from '~/ui/site-button'
 
@@ -80,7 +81,7 @@ export function SiteStep(props: {
   const derived = useMemo(
     () =>
       deriveServiceUrls({
-        adminHref: location.href.split('#')[0],
+        adminHref: appUrl('/'),
         apiUrl: API_URL || location.origin,
         gatewayUrl: readGatewayOverride(),
       }),

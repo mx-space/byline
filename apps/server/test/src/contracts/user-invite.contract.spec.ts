@@ -21,7 +21,7 @@ const invite = {
   acceptedAt: null,
   createdAt: new Date('2026-10-22T00:00:00Z'),
   token: 'token',
-  acceptUrl: 'https://admin.example.test/#/invite/token',
+  acceptUrl: 'https://admin.example.test/invite/token',
   emailQueued: false,
 }
 

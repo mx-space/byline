@@ -20,12 +20,12 @@ describe('flattenOauthOptions', () => {
   })
 })
 
-it('returns OAuth verification to the current hash route without losing its query state', () => {
+it('returns OAuth verification to the current route without losing its query state', () => {
   const result = buildOauthValidationReturnUrl(
     'team-sso',
-    'https://cms.example.test/admin/#/setting/account?tab=oauth',
+    'https://cms.example.test/admin/setting/account?tab=oauth',
   )
   expect(result).toBe(
-    'https://cms.example.test/admin/#/setting/account?tab=oauth&validate=team-sso',
+    'https://cms.example.test/admin/setting/account?tab=oauth&validate=team-sso',
   )
 })

@@ -45,7 +45,7 @@ export class UserInviteService {
   async buildAcceptUrl(token: string) {
     const { adminUrl } = await this.configsService.get('url')
     const base = (adminUrl || '').replace(/\/+$/, '')
-    return `${base}/#/invite/${encodeURIComponent(token)}`
+    return `${base}/invite/${encodeURIComponent(token)}`
   }
 
   async list() {

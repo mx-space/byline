@@ -2,6 +2,7 @@ import { isPlainObject } from 'es-toolkit'
 
 import { API_URL } from '~/constants/env'
 import { SESSION_WITH_LOGIN } from '~/constants/keys'
+import { routeFromPathname } from '~/lib/router-base'
 import { clearAuthBearerToken, readAuthBearerToken } from '~/utils/authjs/auth'
 
 const requestUuid = createRequestUuid()
@@ -186,19 +187,21 @@ function handleUnauthorized() {
   sessionStorage.removeItem(SESSION_WITH_LOGIN)
   clearAuthBearerToken()
 
-  const current = `${window.location.pathname}${window.location.hash}`
-  const hash = window.location.hash.replace(/^#/, '')
+  const route = routeFromPathname(window.location.pathname)
   const isAuthRoute =
-    hash.startsWith('/login') ||
-    hash.startsWith('/setup') ||
-    hash.startsWith('/invite/') ||
-    hash.startsWith('/reset-password')
+    route.startsWith('/login') ||
+    route.startsWith('/setup') ||
+    route.startsWith('/invite/') ||
+    route.startsWith('/reset-password')
 
   if (isAuthRoute) return
 
-  window.location.hash = `/login?from=${encodeURIComponent(
-    hash || current || '/dashboard',
-  )}`
+  const from =
+    route === '/' ? '/dashboard' : `${route}${window.location.search}`
+  // Imported lazily: the router module imports every page, which import this file.
+  void import('~/router').then(({ appRouter }) =>
+    appRouter.navigate(`/login?from=${encodeURIComponent(from)}`),
+  )
 }
 
 export async function putJson<TResponse, TData>(

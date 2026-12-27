@@ -88,6 +88,7 @@ import { useDocumentTitle } from '~/hooks/use-document-title'
 import { usePostPermalink } from '~/hooks/use-post-permalink'
 import { useI18n } from '~/i18n'
 import { translate } from '~/i18n/translate'
+import { appPath } from '~/lib/router-base'
 import type { Image as ImageModel } from '~/models/base'
 import type { DraftFields, DraftModel } from '~/models/draft'
 import { DraftRefType } from '~/models/draft'
@@ -180,10 +181,12 @@ const FIELDS_RETRY_MS = 2000
 // only way to drop both and open the article's new working copy cleanly.
 const reloadWithoutDraft = (published: boolean) => {
   const url = new URL(window.location.href)
-  const [path = '', query = ''] = url.hash.slice(1).split('?')
-  const params = new URLSearchParams(query)
-  params.delete('draftId')
-  url.hash = published ? `${path}?${params}` : '/drafts'
+  if (published) {
+    url.searchParams.delete('draftId')
+  } else {
+    url.pathname = appPath('/drafts')
+    url.search = ''
+  }
   window.history.replaceState(null, '', url)
   window.location.reload()
 }

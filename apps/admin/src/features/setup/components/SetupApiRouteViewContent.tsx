@@ -2,6 +2,7 @@ import { Input, Switch, toast } from '@lobehub/ui'
 import { Form, useForm } from '@lobehub/ui/form'
 import { useMemo, useRef, useState } from 'react'
 
+import { appUrl } from '~/lib/router-base'
 import { Button } from '~/ui/site-button'
 
 import { useSetupCopy } from '../copy'
@@ -66,10 +67,7 @@ export function SetupApiRouteViewContent() {
           ]),
         )
 
-        const url = new URL(location.href)
-        url.hash = '#/dashboard'
-        location.href = url.toString()
-        location.reload()
+        location.assign(appUrl('/dashboard'))
       } catch {
         lock.current = false
         setSubmitting(false)
@@ -83,8 +81,7 @@ export function SetupApiRouteViewContent() {
     localStorage.removeItem('__gateway')
     sessionStorage.removeItem('__api')
     sessionStorage.removeItem('__gateway')
-    location.href = location.pathname
-    location.hash = ''
+    location.assign(location.pathname)
   }
 
   const fillLocalAddresses = () => {

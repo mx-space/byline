@@ -34,7 +34,7 @@ export const DeviceVerifyBodySchema = z.object({
 export type DeviceVerifyDto = z.infer<typeof DeviceVerifyBodySchema>
 
 const deviceBasePath = isDev ? '/device' : `/api/v${API_VERSION}/device`
-const adminLoginPath = `${ADMIN_MOUNT_PATH}/#/login`
+const adminLoginPath = `${ADMIN_MOUNT_PATH}/login`
 
 const webTargets = {
   admin: '/dashboard',
@@ -89,7 +89,7 @@ export class DeviceController {
 
     const { adminUrl } = await this.configsService.get('url')
     const destination = new URL(adminUrl)
-    destination.hash = `#${webTargets[target as WebTarget]}`
+    destination.pathname = `${destination.pathname.replace(/\/+$/, '')}${webTargets[target as WebTarget]}`
     return reply.redirect(destination.toString(), 302)
   }
 

@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { RouteObject } from 'react-router'
-import { createHashRouter, Navigate, Outlet } from 'react-router'
+import { createBrowserRouter, Navigate, Outlet } from 'react-router'
 import type { AppRoute, RedirectEntry } from 'virtual:admin-routes'
 import { publicRoutes, redirects, shellRoutes } from 'virtual:admin-routes'
 
@@ -8,6 +8,7 @@ import { DocumentTitleSync } from './hooks/use-document-title'
 import { useI18n } from './i18n'
 import { ProtectedLayout } from './layouts/protected-layout'
 import { LegacyStaticRedirect } from './lib/legacy-redirects'
+import { legacyHashLocation, ROUTER_BASENAME } from './lib/router-base'
 import { PageLoadingFrame } from './ui/page'
 
 function toRouteObject(route: AppRoute): RouteObject {
@@ -67,4 +68,9 @@ const routeTree: RouteObject[] = [
   },
 ]
 
-export const appRouter = createHashRouter(routeTree)
+const legacyLocation = legacyHashLocation(window.location.href)
+if (legacyLocation) window.history.replaceState(null, '', legacyLocation)
+
+export const appRouter = createBrowserRouter(routeTree, {
+  basename: ROUTER_BASENAME || '/',
+})

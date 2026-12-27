@@ -35,8 +35,6 @@ export function buildOauthValidationReturnUrl(
   href = window.location.href,
 ) {
   const url = new URL(href)
-  const route = new URL(url.hash.slice(1) || '/', url.origin)
-  route.searchParams.set('validate', providerId)
-  url.hash = `${route.pathname}${route.search}`
+  url.searchParams.set('validate', providerId)
   return url.toString()
 }

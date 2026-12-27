@@ -3,13 +3,14 @@ import { Form, useForm } from '@lobehub/ui/form'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router'
 
+import { appUrl } from '~/lib/router-base'
 import { Button } from '~/ui/site-button'
 import { authClient } from '~/utils/authjs/auth'
 
 import { useAuthCopy } from '../use-auth-copy'
 import { confirmPasswordIssue, emailIssue } from '../utils/credentials'
 import { focusInvalid } from '../utils/focus-invalid'
-import { buildHashRouteUrl, readHashSearchParam } from '../utils/login'
+import { readLocationSearchParam } from '../utils/login'
 import { authStyles } from './auth-styles'
 import { AuthSubmitButton, AuthTextLink } from './AuthActions'
 import { AuthScreen } from './AuthScreen'
@@ -26,8 +27,8 @@ type ResetValues = {
 
 export function ResetPasswordRouteView() {
   const messages = useAuthCopy()
-  const [token] = useState(() => readHashSearchParam('token'))
-  const [tokenError] = useState(() => readHashSearchParam('error'))
+  const [token] = useState(() => readLocationSearchParam('token'))
+  const [tokenError] = useState(() => readLocationSearchParam('error'))
   const [sent, setSent] = useState(false)
   const [showRequest, setShowRequest] = useState(!token)
 
@@ -81,7 +82,7 @@ function RequestResetForm(props: { onSent: () => void; primary: boolean }) {
       try {
         const result = await authClient.requestPasswordReset({
           email: values.email.trim(),
-          redirectTo: buildHashRouteUrl('/reset-password'),
+          redirectTo: appUrl('/reset-password'),
         })
         if (result.error) {
           rejectEmail.current(messages('sendFailed'))
@@ -178,11 +179,6 @@ function SetPasswordForm(props: {
           return
         }
         toast.success(messages('passwordSet'))
-        window.history.replaceState(
-          null,
-          '',
-          `${window.location.pathname}#/login`,
-        )
         navigate('/login', { replace: true })
       } catch {
         setFailed(true)

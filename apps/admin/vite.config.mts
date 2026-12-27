@@ -204,7 +204,7 @@ export default ({ mode }) => {
     define: {
       __DEV__: isDev,
     },
-    base: !isDev ? VITE_APP_PUBLIC_URL || '' : '',
+    base: !isDev ? VITE_APP_PUBLIC_URL || '/admin/' : '',
 
     server: {
       // https: true,

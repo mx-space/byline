@@ -98,7 +98,7 @@ describe('users, invites and sign-in gates (PostgreSQL)', () => {
       emailQueued: false,
     })
     expect(created.acceptUrl).toBe(
-      `https://admin.example.test/#/invite/${created.token}`,
+      `https://admin.example.test/invite/${created.token}`,
     )
     await expect(invites.getPublic(created.token)).resolves.toMatchObject({
       email: 'writer@example.test',

@@ -16,6 +16,7 @@ import { useNavigate, useSearchParams } from 'react-router'
 
 import { type AllowLoginResponse, getAllowLogin } from '~/api/users'
 import { SESSION_WITH_LOGIN } from '~/constants/keys'
+import { appUrl } from '~/lib/router-base'
 import { authClient } from '~/utils/authjs/auth'
 
 import {
@@ -26,7 +27,7 @@ import {
 import { useAuthCopy } from '../use-auth-copy'
 import { checkIsInit } from '../utils/check-init'
 import { focusInvalid } from '../utils/focus-invalid'
-import { buildHashRouteUrl, readHashSearchParam } from '../utils/login'
+import { readLocationSearchParam } from '../utils/login'
 import { AppleIcon } from './AppleIcon'
 import { authStyles } from './auth-styles'
 import { AuthSubmitButton, AuthTextLink } from './AuthActions'
@@ -70,7 +71,7 @@ export function LoginRouteViewContent() {
   const [searchParams] = useSearchParams()
   const fromPath = searchParams.get('from') || '/dashboard'
   const callbackURL = useMemo(
-    () => buildHashRouteUrl(searchParams.get('to') || fromPath),
+    () => appUrl(searchParams.get('to') || fromPath),
     [fromPath, searchParams],
   )
 
@@ -121,10 +122,10 @@ export function LoginRouteViewContent() {
       {waiting ? null : (
         <LoginBody
           callbackURL={callbackURL}
-          errorCallbackURL={buildHashRouteUrl(
+          errorCallbackURL={appUrl(
             `/login?from=${encodeURIComponent(searchParams.get('to') || fromPath)}`,
           )}
-          oauthError={readHashSearchParam('error')}
+          oauthError={readLocationSearchParam('error')}
           initError={initQuery.isError}
           methodsError={allowLoginQuery.isError}
           onRetry={retry}

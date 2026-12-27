@@ -46,7 +46,7 @@ const EMAIL_TEMPLATE_EXAMPLES: EmailTemplateProps = {
     inviterName: 'Alice',
     displayName: 'Bob',
     email: 'bob@example.com',
-    acceptUrl: 'https://admin.example.com/#/invite/token',
+    acceptUrl: 'https://admin.example.com/invite/token',
     expiresAt: new Date(0).toUTCString(),
   },
   [EmailTemplateType.PasswordReset]: {
