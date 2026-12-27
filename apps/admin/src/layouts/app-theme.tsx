@@ -3,12 +3,7 @@ import '@lobehub/ui/style.css'
 import '@lobehub/ui/global.css'
 import '~/lobe-button.css'
 
-import {
-  ConfigProvider,
-  createStaticStyles,
-  ModalHost,
-  ToastHost,
-} from '@lobehub/ui'
+import { ConfigProvider, createStaticStyles, ToastHost } from '@lobehub/ui'
 import { domMax, LazyMotion } from 'motion/react'
 import * as motion from 'motion/react-m'
 import type { ReactNode } from 'react'
@@ -56,7 +51,6 @@ export function AppTheme(props: { children: ReactNode }) {
         motion={motion}
       >
         <LazyMotion features={domMax}>
-          <ModalHost />
           <ToastHost />
           {props.children}
         </LazyMotion>

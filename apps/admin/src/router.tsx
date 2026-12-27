@@ -1,15 +1,12 @@
-import { Suspense } from 'react'
 import type { RouteObject } from 'react-router'
-import { createBrowserRouter, Navigate, Outlet } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import type { AppRoute, RedirectEntry } from 'virtual:admin-routes'
 import { publicRoutes, redirects, shellRoutes } from 'virtual:admin-routes'
 
-import { DocumentTitleSync } from './hooks/use-document-title'
-import { useI18n } from './i18n'
 import { ProtectedLayout } from './layouts/protected-layout'
+import { RootLayout } from './layouts/root-layout'
 import { LegacyStaticRedirect } from './lib/legacy-redirects'
 import { legacyHashLocation, ROUTER_BASENAME } from './lib/router-base'
-import { PageLoadingFrame } from './ui/page'
 
 function toRouteObject(route: AppRoute): RouteObject {
   return {
@@ -30,22 +27,6 @@ function redirectToRouteObject(entry: RedirectEntry): RouteObject | null {
     return { path: entry.from, Component: entry.element }
   }
   return null
-}
-
-function RootLayout() {
-  return (
-    <>
-      <DocumentTitleSync />
-      <Suspense fallback={<RouteLoadingFallback />}>
-        <Outlet />
-      </Suspense>
-    </>
-  )
-}
-
-function RouteLoadingFallback() {
-  const { t } = useI18n()
-  return <PageLoadingFrame label={t('common.loading')} />
 }
 
 const routeTree: RouteObject[] = [
