@@ -42,7 +42,7 @@
     "prettier-package-json": "2.8.0",
     "prettier-plugin-ember-template-tag": "2.1.9",
     "redis-memory-server": "0.17.2",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.7",
     "rolldown": "1.2.19",
     "simple-git-hooks": "2.14.0",
     "ts-node": "10.9.2",
